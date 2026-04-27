@@ -20,6 +20,12 @@ const portalCards = [
     href: "/manager",
     cta: "Open Manager Dashboard",
   },
+  {
+    title: "Storage Management",
+    description: "Track stock in/out transactions, monitor inventory, and review movement history.",
+    href: "/storage",
+    cta: "Open Storage Management",
+  },
 ];
 
 export default function HomePage() {
@@ -33,7 +39,7 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="grid gap-5 md:grid-cols-3">
+      <section className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
         {portalCards.map((card) => (
           <article
             key={card.title}

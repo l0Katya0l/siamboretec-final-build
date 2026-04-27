@@ -62,6 +62,12 @@ export default function RootLayout({
                 >
                   Manager Dashboard
                 </Link>
+                <Link
+                  href="/storage"
+                  className="rounded-lg border border-slate-200 px-3 py-1.5 text-sm text-slate-600 transition-all duration-300 hover:-translate-y-0.5 hover:border-slate-300 hover:bg-white hover:text-slate-900 hover:shadow-sm"
+                >
+                  Storage Management
+                </Link>
               </nav>
             </div>
           </header>

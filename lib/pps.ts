@@ -20,6 +20,18 @@ export type Material = {
   inventory: number;
 };
 
+export type MaterialMovementType = "in" | "out";
+
+export type MaterialMovement = {
+  id: string;
+  materialId: string;
+  projectId: string | null;
+  type: MaterialMovementType;
+  quantity: number;
+  note: string;
+  createdAt: string;
+};
+
 export type MaterialLineItem = {
   id: string;
   materialId: string;

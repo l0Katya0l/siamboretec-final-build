@@ -272,6 +272,9 @@ export default function ManagerPage() {
         <section className={cardClass}>
           <h2 className="text-lg font-semibold">Specify Materials</h2>
           <p className="mt-1 text-sm text-slate-500">Status snapshot - Approval: {materialProject.status.approval}</p>
+          <p className="mt-1 text-xs text-slate-500">
+            Material stock is centrally managed in Storage Management and updated during stock in/out transactions.
+          </p>
           <div className="mt-4 space-y-3">
             <label className={labelClass}>
               Project

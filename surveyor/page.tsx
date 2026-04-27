@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import {
   addBusinessDays,
   toDateOnly,
@@ -15,7 +15,14 @@ const primaryButtonClass =
   "rounded-lg bg-slate-800 px-4 py-2 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-900 hover:shadow-md";
 
 export default function SurveyorPage() {
-  const { projects, materials, getProjectMaterialPlan, setProjectMaterialPlan, updateProjectStatus } = usePps();
+  const {
+    projects,
+    materials,
+    getProjectMaterialPlan,
+    setProjectMaterialPlan,
+    adjustMaterialInventory,
+    updateProjectStatus,
+  } = usePps();
   const [mobilizationProjectId, setMobilizationProjectId] = useState<string>(projects[0]?.id ?? "");
   const [mobilizationDate, setMobilizationDate] = useState<string>("");
   const [includeMapLocation, setIncludeMapLocation] = useState<boolean>(false);
@@ -35,6 +42,11 @@ export default function SurveyorPage() {
 
   function handleScheduleMobilization() {
     setMobilizationMessage("");
+    if (selectedProject.status.mobilization === "Scheduled") {
+      setMobilizationMessage("Mobilization is already scheduled. Stock has already been issued for this project.");
+      return;
+    }
+
     if (!mobilizationDate) {
       setMobilizationMessage("Please select a booking date.");
       return;
@@ -73,8 +85,23 @@ export default function SurveyorPage() {
       return;
     }
 
+    for (const [materialId, requestedQty] of Object.entries(requestedByMaterial)) {
+      const movementResult = adjustMaterialInventory({
+        materialId,
+        type: "out",
+        quantity: requestedQty,
+        projectId: selectedProjectId,
+        note: "Issued via Surveyor mobilization confirmation",
+      });
+      if (!movementResult.ok) {
+        const materialName = materials.find((item) => item.id === materialId)?.name ?? materialId;
+        setMobilizationMessage(`Cannot issue ${materialName}: ${movementResult.message}`);
+        return;
+      }
+    }
+
     updateProjectStatus(selectedProjectId, "mobilization", "Scheduled");
-    setMobilizationMessage("Mobilization confirmed and scheduled.");
+    setMobilizationMessage("Mobilization confirmed and scheduled. Materials were issued from central storage.");
   }
 
   const selectedProject = projects.find((project) => project.id === selectedProjectId) ?? projects[0];
